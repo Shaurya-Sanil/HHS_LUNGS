@@ -1672,7 +1672,7 @@
             const yearsSmoked = parseInt(document.getElementById('yearsSmoked').value);
             const resultContainer = document.getElementById('smokingResult');
 
-            if (!cigarettesPerDay || !yearsSmoked || cigarettesPerDay < 0 || yearsSmoked < 0) {
+            if (isNaN(cigarettesPerDay) || isNaN(yearsSmoked) || cigarettesPerDay < 0 || yearsSmoked < 0) {
                 alert('Please enter valid values');
                 return;
             }
@@ -1680,7 +1680,13 @@
             const packYears = (cigarettesPerDay / 20) * yearsSmoked;
             let riskLevel, recoveryInfo;
 
-            if (packYears < 10) {
+            if (packYears === 0) {
+
+                riskLevel = "No smoking risk";
+
+                recoveryInfo = "Great! Staying smoke-free is one of the best things for your lungs.";
+
+            } else if (packYears < 10) {
                 riskLevel = "Moderate Risk";
                 recoveryInfo = "Quitting now can significantly reduce health risks. Lung function can improve within weeks.";
             } else if (packYears < 20) {
@@ -1699,7 +1705,7 @@
 
         // Air Quality Index Checker with your API token
         async function checkAirQuality() {
-            const city = document.getElementById('cityInput').value;
+            const city = document.getElementById('cityInput').value.trim();
             const resultContainer = document.getElementById('aqiResult');
             const API_TOKEN = '11a2d54472cb9228ca936f739428152fde42e79a';
 
@@ -1709,7 +1715,7 @@
             }
 
             try {
-                const response = await fetch(`https://api.waqi.info/feed/${city}/?token=${API_TOKEN}`);
+                const response = await fetch(`https://api.waqi.info/feed/${encodeURIComponent(city)}/?token=${API_TOKEN}`);
                 const data = await response.json();
 
                 if (data.status === 'ok') {
