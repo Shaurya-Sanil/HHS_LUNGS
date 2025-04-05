@@ -1818,17 +1818,6 @@
         function flipCard(card) {
             card.classList.toggle('flipped');
         }
-
-        // Add touch support for mobile devices
-        document.addEventListener('DOMContentLoaded', function () {
-            const cards = document.querySelectorAll('.fact-card');
-            cards.forEach(card => {
-                card.addEventListener('touchstart', function (e) {
-                    e.preventDefault();
-                    flipCard(this);
-                });
-            });
-        });
     </script>
 </body>
 
